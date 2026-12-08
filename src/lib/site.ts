@@ -13,7 +13,6 @@ export const site = {
   serviceCounties: ['Davidson', 'Macon', 'Montgomery', 'Putnam', 'Robertson', 'Rutherford', 'Smith', 'Sumner', 'Trousdale', 'Williamson', 'Wilson'],
   city: 'Nashville',
   region: 'TN',
-  formEndpoint: 'https://formspree.io/f/xqpakvqq',
   social: {
     // TODO: add real profile URLs when available
     google: '',

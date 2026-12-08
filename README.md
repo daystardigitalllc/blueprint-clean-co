@@ -30,8 +30,8 @@ These are intentionally left as placeholders — swap them in, then rebuild/rede
 2. **Google Search Console** — `src/layouts/Layout.astro`, constant `GSC_VERIFICATION`.
    - Add the property at [search.google.com/search-console](https://search.google.com/search-console), choose the **HTML tag** verification method, paste the content value in.
    - Once verified, submit `https://www.blueprintclean.com/sitemap-index.xml` under Sitemaps.
-3. **Quote/booking form submissions** — `src/lib/site.ts`, constant `formEndpoint`.
-   - Sign up free at [formspree.io](https://formspree.io), create a form, and paste its endpoint URL in (`https://formspree.io/f/xxxxxxx`). Until this is set, the quote form will not deliver submissions anywhere.
+3. **Quote/booking form submissions** — `src/components/QuoteForm.astro`.
+   - The quote form posts to `/api/contact`, which sends through the DayStar mail service (Amazon SES, from forms@mail.daystardigital.co, Reply-To the visitor). The files were made by `scripts/forms-starter.mjs` in daystar-site; do not edit `functions/api/contact.js` or `functions/_shared/dsform.js` by hand. The CRM sets the `DS_LEAD_SECRET` secret and the recipients (Agency > Website forms) when the site launches.
 4. **Real Google/Facebook/Instagram URLs** — `src/lib/site.ts`, `social` object — add these once profiles are confirmed, and I can wire up footer/header icons.
 5. **Contact phone/email** are already live: 629-932-6356 / savannah.s@sidonioenterprises.com. Flag me if either changes.
 
