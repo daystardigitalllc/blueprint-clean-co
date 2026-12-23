@@ -192,7 +192,7 @@ import { site, quoteServices } from '../lib/site';
     const fields: Record<string, string> = {};
     new FormData(form).forEach((v, k) => { fields[k] = String(v); });
     try {
-      // DayStar mail service (Amazon SES) through this site's /api/contact. The older DayStar handler (also SES) is the backup.
+      // DayStar mail service (Amazon SES) through this site's /api/contact.
       let res: Response | null = null;
       let out: any = {};
       try {
@@ -203,16 +203,7 @@ import { site, quoteServices } from '../lib/site';
       }
       if (res && res.status === 400) throw new Error(out.error || 'Please check the form and try again.');
       if (!(res && res.ok && out.ok === true) && !fields.website) {
-        const data = { ...fields };
-        delete data.website;
-        delete data.form;
-        const hr = await fetch('https://daystardigital.co/wp-json/dsat/v1/form', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ site: 'blueprint-clean-co', form: 'Quote request', page: location.pathname, data }),
-        });
-        const hj = await hr.json().catch(() => ({}));
-        if (!(hr.ok && hj.ok && (hj.status === 'sent' || hj.status === 'queued'))) throw new Error(failed);
+        throw new Error(failed);
       }
       form.reset();
       if (status) status.textContent = "Thanks! We'll confirm your appointment shortly.";
